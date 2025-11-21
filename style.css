@@ -1,0 +1,244 @@
+/* style.css (FINAL - COMPLETO E ANIMADO) */
+
+:root {
+    --fundo-principal: #121212;
+    --fundo-cartao: #1e1e1e;
+    --texto-claro: #f0f0f0;
+    --texto-detalhe: #aaaaaa;
+    --destaque-rosa: #ff4081;
+    --sombra-card: rgba(0, 0, 0, 0.6);
+    --sombra-musica: rgba(255, 64, 129, 0.3);
+}
+
+
+/* ------------------- TEMA ADAPTATIVO ------------------- */
+
+.theme-claro {
+    --fundo-principal: #fef1f8 !important;
+    --fundo-cartao: #ffffff !important;
+    --texto-claro: #333333 !important;
+    --texto-detalhe: #9c27b0 !important;
+    --destaque-rosa: #ff6e8c !important;
+    --sombra-card: rgba(0, 0, 0, 0.1) !important;
+    --sombra-musica: rgba(255, 110, 140, 0.5) !important;
+}
+
+.theme-aniversario {
+    background-image: linear-gradient(45deg, #a50058, #ffb300) !important;
+    background-size: 400% 400% !important;
+    animation: pulse-bg 2s infinite alternate !important;
+}
+
+
+/* ------------------- ANIMAÇÕES ------------------- */
+
+@keyframes gradient-anim {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse-bg {
+    from {
+        background-color: #a50058;
+    }
+    to {
+        background-color: #d81b60;
+    }
+}
+
+@keyframes glow-time {
+    0% {
+        text-shadow: 0 0 5px var(--destaque-rosa);
+    }
+    50% {
+        text-shadow: 0 0 10px var(--destaque-rosa), 0 0 15px var(--destaque-rosa);
+    }
+    100% {
+        text-shadow: 0 0 5px var(--destaque-rosa);
+    }
+}
+
+
+/* ------------------- ESTILOS GERAIS ------------------- */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--texto-claro);
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+    background: linear-gradient(-45deg, #121212, #2a003a, #0d001a, #121212);
+    background-size: 400% 400%;
+    animation: gradient-anim 15s ease infinite;
+}
+
+
+/* ------------------- CARD MÚSICA (Player MP3) ------------------- */
+
+.card-musica {
+    max-width: 400px;
+    margin: 0 auto 20px;
+    padding: 10px;
+    background-color: var(--fundo-cartao);
+    border-radius: 15px;
+    box-shadow: 0 0 20px var(--sombra-musica);
+}
+
+.musica-player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #333333;
+    color: var(--texto-claro);
+    padding: 8px 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ⚠️ ESTA É A LINHA MAIS IMPORTANTE PARA O VISUAL DO PLAYER */
+
+#audio-player {
+    display: none;
+    /* Esconde o player nativo do navegador! */
+}
+
+#play-btn {
+    background: var(--destaque-rosa);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: white;
+    transition: background 0.3s, transform 0.1s;
+}
+
+
+/* ------------------- SLIDESHOW/CARROSSEL DE FOTOS ------------------- */
+
+.slideshow-container {
+    max-width: 400px;
+    position: relative;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px var(--sombra-card);
+    background-color: var(--fundo-cartao);
+    border: 3px solid var(--destaque-rosa);
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.6s ease;
+    user-select: none;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.prev {
+    left: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+
+/* ------------------- CONTADOR DE TEMPO ------------------- */
+
+.contador-detalhado {
+    margin-top: 25px;
+    background-color: var(--fundo-cartao);
+    max-width: 400px;
+    padding: 15px;
+    border-radius: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+#tempo-total {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--texto-claro);
+    margin: 0 0 15px 0;
+    animation: glow-time 3s infinite alternate;
+    transition: color 0.5s;
+}
+
+
+/* ------------------- BARRA DE PROGRESSO ------------------- */
+
+.progresso-aniversario {
+    max-width: 400px;
+    margin: 20px auto 10px;
+    padding: 10px;
+    background-color: var(--fundo-cartao);
+    border-radius: 10px;
+}
+
+.barra-externa {
+    width: 100%;
+    background-color: #444;
+    border-radius: 5px;
+    height: 12px;
+    overflow: hidden;
+}
+
+.barra-interna {
+    height: 100%;
+    background-color: var(--destaque-rosa);
+    width: 0%;
+    transition: width 0.5s ease-out;
+}
+
+
+/* ------------------- Mensagem Rodapé ------------------- */
+
+.mensagem-rodape {
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.mensagem-rodape p {
+    font-size: 0.8em;
+    color: var(--texto-detalhe);
+    text-align: center;
+    line-height: 1.4;
+    padding: 10px 0;
+}
